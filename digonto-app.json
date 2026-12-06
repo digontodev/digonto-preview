@@ -1,0 +1,53 @@
+{
+  "slug": "digonto-preview",
+  "name": "Digonto Preview",
+  "version": "1.0.0",
+  "comment": "Look at pictures: whole folder, zoom, turn, mirror, slideshow, full screen",
+  "entry": "digonto_preview.py",
+  "files": [
+    "digonto_preview.py",
+    "digonto_ui.py",
+    "digonto_frame.py",
+    "assets",
+    "requirements.txt",
+    "README.txt"
+  ],
+  "requirements": "requirements.txt",
+  "check": "import PySide6.QtWidgets, PySide6.QtSvg",
+  "needs_tk": false,
+  "apt": [
+    "libxcb-cursor0"
+  ],
+  "macos_min": 11,
+  "categories": "Graphics;Viewer;2DGraphics;RasterGraphics;",
+  "keywords": "picture;photo;image;viewer;gallery;slideshow;",
+  "wm_class": "digonto-preview",
+  "mime": [
+    "image/png",
+    "image/jpeg",
+    "image/gif",
+    "image/webp",
+    "image/bmp",
+    "image/x-bmp",
+    "image/tiff",
+    "image/svg+xml",
+    "image/svg+xml-compressed",
+    "image/vnd.microsoft.icon",
+    "image/x-icon",
+    "image/x-icns",
+    "image/x-tga",
+    "image/x-portable-pixmap",
+    "image/x-portable-graymap",
+    "image/x-portable-bitmap",
+    "image/x-xbitmap",
+    "image/x-xpixmap",
+    "image/vnd.wap.wbmp"
+  ],
+  "legacy": {
+    "linux": [],
+    "darwin": [],
+    "windows": []
+  },
+  "extensions": [],
+  "uti": []
+}
