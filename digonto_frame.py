@@ -140,18 +140,18 @@ def _os_id():
 
 
 def menu_place(menus_elsewhere=False):
-    """where the program's menus go:
-    'native'  macOS menu bar - and Linux desktops with a global menu (Qt exports the menus there by itself);
-    'topbar'  Digonto OS, for programs whose every command is also in the window (gear menu): the top bar's
-              standard menus are enough there;
-    'frame'   inside our title bar (Ubuntu, Debian, Windows, and Digonto OS while its top bar cannot show a
-              program's own menus)"""
+    """where the program's menus go (chosen by itself, per system):
+    'native'  macOS: the menu bar at the top of the screen;
+    'topbar'  Linux (Digonto OS and any desktop with a global menu): first tried in the top bar; if the desktop
+              cannot take them (no D-Bus app-menu registrar, e.g. Wayland) they go to our title bar;
+    'frame'   inside our title bar, right after the app name (Windows, Ubuntu, Debian ...).
+    DIGONTO_MENUS=native|topbar|frame forces one. menus_elsewhere is kept for old callers and not used."""
     forced = os.environ.get("DIGONTO_MENUS", "")
     if forced in ("native", "topbar", "frame"):
         return forced
     if MAC:
         return "native"
-    if menus_elsewhere and sys.platform.startswith("linux") and _os_id() == "digonto" and _is_gnome():
+    if sys.platform.startswith("linux"):
         return "topbar"
     return "frame"
 
@@ -831,24 +831,22 @@ class Frame(QObject):
             src.setNativeMenuBar(True)
             self._mb = src
             return
-        if self._place == "frame" and sys.platform.startswith("linux") and not os.environ.get("DIGONTO_MENUS"):
-            src.setNativeMenuBar(True)              # a desktop with a global menu (D-Bus app menu) takes them
+        if self._place == "topbar":
+            src.setNativeMenuBar(True)              # the top bar (D-Bus app menu) takes them if it can
             if src.isNativeMenuBar():
                 self._mb = src
                 return
+            self._place = "frame"                   # no top bar for program menus here -> our title bar
         src.setNativeMenuBar(False)
         src.hide()
         src.setMaximumHeight(0)
-        if self._place == "frame":
-            mb = QMenuBar()
-            mb.setNativeMenuBar(False)
-            mb.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
-            mb.setFixedHeight(30)
-            self.titlebar.menu_slot.addWidget(mb, 0, Qt.AlignVCenter)
-            self._mirror = _MenuMirror(src, mb)
-            self._mb = mb
-        else:
-            self._mb = src           # Digonto OS: the top bar shows the menus
+        mb = QMenuBar()
+        mb.setNativeMenuBar(False)
+        mb.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
+        mb.setFixedHeight(30)
+        self.titlebar.menu_slot.addWidget(mb, 0, Qt.AlignVCenter)
+        self._mirror = _MenuMirror(src, mb)
+        self._mb = mb
 
     def set_subtitle(self, text):
         self.titlebar.sub.setText(text)
