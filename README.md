@@ -10,14 +10,14 @@ Get the newest version from the **[Releases page](https://github.com/digontodev/
 
 | System | File |
 |---|---|
-| Windows 10 / 11 (64-bit) | `Digonto-Preview-<version>-Windows-Setup.exe` |
-| macOS, Apple chip (M1 and newer) | `digonto-preview-macos.dmg` |
-| macOS, Intel | `digonto-preview-macos-intel.dmg` |
-| Ubuntu 24.04+ / Debian 13+ (64-bit) | `digonto-preview_<version>_amd64.deb` |
+| Windows 10 / 11 (64-bit) | `digonto-preview-windows.exe` |
+| macOS 13 or newer, Apple chip (M1 and newer) | `digonto-preview-macos-mchip.dmg` |
+| macOS 13 or newer, Intel | `digonto-preview-macos-intel.dmg` |
+| Ubuntu 24.04+ / Debian 13+ (64-bit) | `digonto-preview-linux.deb` |
 
 - **Windows:** run the setup file. Windows may show "Windows protected your PC": click *More info* > *Run anyway* (the program is not signed yet).
 - **macOS:** open the .dmg and drag the program into Applications, then open it. The first time, macOS says it cannot verify the program (it is not signed with an Apple developer account yet): open **System Settings > Privacy & Security**, scroll down and click **Open Anyway**, then open the program again. This is needed only once.
-- **Ubuntu / Debian:** `sudo apt install ./digonto-preview_<version>_amd64.deb`
+- **Ubuntu / Debian:** `sudo apt install ./digonto-preview-linux.deb`
 
 ## Build it yourself
 
