@@ -18,7 +18,7 @@ import digonto_ui as ui
 
 APP_NAME = "Digonto Preview"
 SLUG = "digonto-preview"
-VERSION = "1.0.7"
+VERSION = "1.0.8"
 EXTS = {".png", ".jpg", ".jpeg", ".jpe", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".svg", ".svgz", ".ico", ".icns",
         ".tga", ".wbmp", ".pbm", ".pgm", ".ppm", ".xbm", ".xpm", ".jfif"}
 BG = QColor("#120C28")
