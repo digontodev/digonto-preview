@@ -1,7 +1,7 @@
 {
   "slug": "digonto-preview",
   "name": "Digonto Preview",
-  "version": "1.0.6",
+  "version": "1.0.7",
   "comment": "Look at pictures: whole folder, zoom, turn, mirror, slideshow, full screen",
   "entry": "digonto_preview.py",
   "files": [
