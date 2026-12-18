@@ -3,6 +3,8 @@
 Updated 17 Dec 2026. Context and rules: [CONTEXT.md](CONTEXT.md).
 
 ## Status
+- **DigontoOS built-in only (decided 18 Dec 2026):** releases build just the Linux .deb files (amd64 + arm64) for the
+  DigontoOS apt repo. No Windows or macOS builds, not in Digonto Studio, not on digonto.dev.
 - Version in `digonto-app.json`: **1.0.8**
 - Newest published release: **v1.0.8 (2026-12-11)**
 - Builds: Linux amd64 + arm64 (.deb), Windows (.exe), macOS Intel + M chip (.dmg).
