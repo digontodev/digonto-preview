@@ -3,6 +3,12 @@
 Open a picture and look through the whole folder: next / previous, zoom, fit, rotate, flip, slideshow,
 full screen, file information, copy, print, move to the bin. Animated GIF / WebP play. Nothing runs in the
 background and nothing goes online."""
+try:
+    from digonto_i18n import tr as _t
+except ImportError:  # pragma: no cover
+    def _t(s):
+        return s
+
 import os
 import sys
 
@@ -18,7 +24,7 @@ import digonto_ui as ui
 
 APP_NAME = "Digonto Preview"
 SLUG = "digonto-preview"
-VERSION = "1.0.18"
+VERSION = "1.0.19"
 EXTS = {".png", ".jpg", ".jpeg", ".jpe", ".gif", ".webp", ".bmp", ".tif", ".tiff", ".svg", ".svgz", ".ico", ".icns",
         ".tga", ".wbmp", ".pbm", ".pgm", ".ppm", ".xbm", ".xpm", ".jfif"}
 BG = QColor("#120C28")
@@ -245,7 +251,7 @@ class Main(QMainWindow):
         b("M9 5l7 7-7 7", "Next picture (Right)", lambda: self.step(1))
         h.addSpacing(8)
         b("M5 12h14", "Zoom out (-)", lambda: self.canvas.zoom_by(1 / 1.25))
-        self.zoom_lbl = QLabel("Fit")
+        self.zoom_lbl = QLabel(_t("Fit"))
         self.zoom_lbl.setFixedWidth(52)
         self.zoom_lbl.setAlignment(Qt.AlignCenter)
         self.zoom_lbl.setStyleSheet("color:#C9B6DA; font-size:13px;")
@@ -275,7 +281,7 @@ class Main(QMainWindow):
             menu.addAction(a)
             self.addAction(a)
             return a
-        fm = mb.addMenu("File")
+        fm = mb.addMenu(_t("File"))
         act(fm, "Open ...", self.open_dialog, "Ctrl+O")
         act(fm, "Open with another program ...", self.open_with)
         act(fm, "Show in the folder", self.show_in_folder)
@@ -286,7 +292,7 @@ class Main(QMainWindow):
         act(fm, "Move to the bin", self.trash, "Delete")
         fm.addSeparator()
         act(fm, "Close", self.close, "Ctrl+W")
-        em = mb.addMenu("Edit")
+        em = mb.addMenu(_t("Edit"))
         act(em, "Copy the picture", self.copy_image, "Ctrl+C")
         act(em, "Copy the file path", lambda: QApplication.clipboard().setText(self.path or ""), "Ctrl+Shift+C")
         em.addSeparator()
@@ -294,7 +300,7 @@ class Main(QMainWindow):
         act(em, "Turn right", lambda: self.rotate(90), ["Ctrl+R", "R"])
         act(em, "Mirror", lambda: self.flip(True), "H")
         act(em, "Flip upside down", lambda: self.flip(False), "V")
-        vm = mb.addMenu("View")
+        vm = mb.addMenu(_t("View"))
         act(vm, "Previous picture", lambda: self.step(-1), ["Left", "PgUp", "Backspace"])
         act(vm, "Next picture", lambda: self.step(1), ["Right", "PgDown", "Space"])
         act(vm, "First picture", lambda: self.go(0), "Home")
@@ -304,7 +310,7 @@ class Main(QMainWindow):
         act(vm, "Zoom out", lambda: self.canvas.zoom_by(1 / 1.25), ["-", "Ctrl+-"])
         act(vm, "Fit to the window", self.canvas.fit_window, ["F", "Ctrl+0"])
         act(vm, "Real size (100 %)", self.canvas.actual_size, "1")
-        a = QAction("Mouse wheel zooms (off: wheel goes to the next picture)", self, checkable=True, checked=True)
+        a = QAction(_t("Mouse wheel zooms (off: wheel goes to the next picture)"), self, checkable=True, checked=True)
         a.toggled.connect(lambda on: setattr(self, "wheel_zooms", on))
         vm.addAction(a)
         vm.addSeparator()
@@ -331,7 +337,7 @@ class Main(QMainWindow):
         if not os.path.isdir(start):
             start = os.path.expanduser("~")
         pats = " ".join("*" + e for e in sorted(EXTS))
-        p, _ = QFileDialog.getOpenFileName(self, "Open a picture", start, f"Pictures ({pats});;All files (*)")
+        p, _ = QFileDialog.getOpenFileName(self, _t("Open a picture"), start, f"Pictures ({pats});;All files (*)")
         if p:
             self.open_path(p)
 
@@ -407,7 +413,7 @@ class Main(QMainWindow):
         if not hasattr(self, "zoom_lbl"):
             return
         im = self.canvas.shown() if self.canvas.img is not None else None
-        self.zoom_lbl.setText("Fit" if self.canvas.fit and im is None else f"{round(self.canvas.scale() * 100)} %")
+        self.zoom_lbl.setText(_t("Fit") if self.canvas.fit and im is None else f"{round(self.canvas.scale() * 100)} %")
         if im is None or not self.path:
             self.status.setText("")
             return
@@ -468,7 +474,7 @@ class Main(QMainWindow):
                 rows.append((key, t))
         html = "<table cellspacing=6>" + "".join(f"<tr><td style='color:#BBA6CF'>{k}</td><td>{v}</td></tr>"
                                                   for k, v in rows) + "</table>"
-        QMessageBox.information(self, "File information", html)
+        QMessageBox.information(self, _t("File information"), html)
 
     def copy_image(self):
         im = self.canvas.shown()
@@ -485,7 +491,7 @@ class Main(QMainWindow):
         if im is None:
             return
         base = os.path.splitext(self.path or "picture")[0] + " copy.png"
-        p, _ = QFileDialog.getSaveFileName(self, "Save a copy as", base, "PNG (*.png);;JPEG (*.jpg *.jpeg);;WebP (*.webp)")
+        p, _ = QFileDialog.getSaveFileName(self, _t("Save a copy as"), base, "PNG (*.png);;JPEG (*.jpg *.jpeg);;WebP (*.webp)")
         if p:
             if not os.path.splitext(p)[1]:
                 p += ".png"
